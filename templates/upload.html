@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Upload{% endblock %}
+
+{% block content %}
+<h2>Upload File</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file">
+    <br><br>
+    <button type="submit">Upload</button>
+</form>
+
+{% if filename %}
+    <hr>
+    <h3>Uploaded Image:</h3>
+    <img src="{{ url_for('uploaded_file', filename=filename) }}"
+         width="300"
+         alt="Uploaded image">
+{% endif %}
+{% endblock %}
